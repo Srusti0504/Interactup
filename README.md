@@ -1,11 +1,17 @@
-<div align="center">
+# InteractUp: The Confidence City
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Turn stage fear into stage presence.**
 
-  <h1>Built with AI Studio</h2>
+InteractUp: The Confidence City is an interactive web & WebXR student leadership, public-speaking, wellness, startup-building, and networking community built for Indian students.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Core Architecture
+- **Frontend & Spatial 3D**: XR Blocks (`xb.Script`) + Three.js interactive 3D Confidence City + Vanilla TypeScript + Tailwind CSS v4
+- **Backend Proxy & AI**: Express + Vite server (`server.ts`) integrating server-side `@google/genai` routes (`/api/ai/confidence-feedback`, `/api/ai/linkedin-post`, `/api/ai/chat`, `/api/ai/match`)
+- **Database & Auth**: Firebase Authentication (Google Sign-In) & Cloud Firestore with hardened rules (`firestore.rules`)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Getting Started
+1. Copy `.env.example` to `.env` and configure `GEMINI_API_KEY` on the server.
+2. Install dependencies: `npm install`
+3. Run development server on port `3000`: `npm run dev`
+4. Build for production: `npm run build`
+5. Start production server: `npm start`

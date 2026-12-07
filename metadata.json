@@ -1,0 +1,10 @@
+{
+  "name": "InteractUp: The Confidence City",
+  "description": "Turn stage fear into stage presence. An immersive student leadership, public-speaking, wellness, networking, and startup-building community.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

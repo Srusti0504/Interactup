@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public student Spark profile in Confidence City (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "college": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "volunteer", "chapter_lead", "admin"] },
+        "sparkLevel": { "type": "integer" },
+        "sparkXp": { "type": "integer" },
+        "streakWeeks": { "type": "integer" },
+        "comebackShieldsLeft": { "type": "integer" },
+        "growthWord": { "type": "string", "maxLength": 40 },
+        "badges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "city", "college", "role", "sparkLevel", "sparkXp", "streakWeeks", "comebackShieldsLeft", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII stored strictly in user private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "A Confidence Lab speaking practice attempt and report.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mission": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "prompt": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "durationSec": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["voice", "text"] },
+        "wpm": { "type": "integer" },
+        "fillerCount": { "type": "integer" },
+        "pauseCount": { "type": "integer" },
+        "confidenceScore": { "type": "integer" },
+        "clarityScore": { "type": "integer" },
+        "transcript": { "type": "string", "maxLength": 5000 },
+        "bestQuote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "mission", "prompt", "durationSec", "mode", "wpm", "fillerCount", "pauseCount", "confidenceScore", "clarityScore", "transcript", "createdAt"]
+    },
+    "Circle": {
+      "title": "Circle",
+      "description": "Community speaking, wellness, or builder circle.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "focus": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "college": { "type": "string", "maxLength": 120 },
+        "format": { "type": "string", "enum": ["online", "offline", "hybrid"] },
+        "commitment": { "type": "string", "enum": ["weekly", "bi-weekly", "weekend"] },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "schedule": { "type": "string", "maxLength": 80 },
+        "memberCount": { "type": "integer" },
+        "tags": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "pending"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "focus", "city", "format", "commitment", "level", "schedule", "memberCount", "status", "createdBy", "createdAt"]
+    },
+    "CircleRequest": {
+      "title": "CircleRequest",
+      "description": "Join request or new chapter request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestType": { "type": "string", "enum": ["join_circle", "new_chapter"] },
+        "targetName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "college": { "type": "string", "maxLength": 120 },
+        "interest": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "requestType", "targetName", "city", "status", "createdAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Live Arena community event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "eventType": { "type": "string", "maxLength": 60 },
+        "city": { "type": "string", "maxLength": 60 },
+        "format": { "type": "string", "enum": ["online", "offline", "hybrid"] },
+        "skill": { "type": "string", "maxLength": 60 },
+        "dateIso": { "type": "string", "maxLength": 40 },
+        "seatsTotal": { "type": "integer" },
+        "seatsRemaining": { "type": "integer" },
+        "speakerName": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "eventType", "city", "format", "dateIso", "seatsTotal", "seatsRemaining", "speakerName", "createdBy", "createdAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "User registration for a Live Arena event.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "userId", "userName", "createdAt"]
+    },
+    "StartupIdea": {
+      "title": "StartupIdea",
+      "description": "Builder Studio startup pitch and co-founder matching card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "founderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "college": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 60 },
+        "oneLiner": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "skillsHave": { "type": "array" },
+        "skillsNeed": { "type": "array" },
+        "availability": { "type": "string", "maxLength": 60 },
+        "workStyle": { "type": "string", "maxLength": 60 },
+        "stage": { "type": "string", "enum": ["spark", "mvp", "pitching", "launched"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "founderName", "city", "oneLiner", "skillsHave", "skillsNeed", "stage", "createdAt"]
+    },
+    "VolunteerApplication": {
+      "title": "VolunteerApplication",
+      "description": "Impact Passport volunteer and leadership role application.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "college": { "type": "string", "maxLength": 120 },
+        "motivation": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "availability": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["pending", "approved", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "applicantName", "role", "city", "motivation", "status", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verified student achievement certificate.",
+      "type": "object",
+      "properties": {
+        "uniqueCode": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "district": { "type": "string", "enum": ["speak", "connect", "build", "lead"] },
+        "role": { "type": "string", "maxLength": 80 },
+        "issuedBy": { "type": "string", "maxLength": 80 },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uniqueCode", "userId", "recipientName", "title", "district", "issuedBy", "issuedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "College partnership, company partnership, or contact inquiry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inquiryType": { "type": "string", "enum": ["college_partner", "company_partner", "contact"] },
+        "organization": { "type": "string", "maxLength": 120 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["new", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "inquiryType", "contactName", "message", "status", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Community announcement published by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "district": { "type": "string", "enum": ["all", "speak", "connect", "build", "lead"] },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "district", "authorId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public student Spark profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private user PII strictly isolated to owner and admin."
+    },
+    "/users/{userId}/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "User Confidence Lab sessions."
+    },
+    "/circles/{circleId}": {
+      "schema": { "$ref": "#/entities/Circle" },
+      "description": "Community circles directory."
+    },
+    "/circleRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CircleRequest" },
+      "description": "Circle join and chapter creation requests."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Live Arena events."
+    },
+    "/eventRegistrations/{regId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Student event registrations."
+    },
+    "/startupIdeas/{ideaId}": {
+      "schema": { "$ref": "#/entities/StartupIdea" },
+      "description": "Builder Studio startup ideas and co-founder profiles."
+    },
+    "/volunteerApplications/{appId}": {
+      "schema": { "$ref": "#/entities/VolunteerApplication" },
+      "description": "Impact Passport volunteer applications."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Verified student achievement certificates."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "College, company, and contact inquiries."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements."
+    }
+  }
+}
